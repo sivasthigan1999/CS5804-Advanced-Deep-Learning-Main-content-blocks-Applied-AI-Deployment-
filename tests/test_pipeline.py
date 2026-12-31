@@ -1,6 +1,7 @@
 """Build the real pipeline definition with a mocked S3 and check how the gate is wired."""
 
 import json
+from pathlib import Path
 
 import boto3
 import pytest
@@ -63,3 +64,11 @@ def test_new_versions_wait_for_a_person(steps):
 def test_test_split_reaches_only_the_evaluation(steps):
     assert "ProcessingOutputConfig.Outputs['test']" not in json.dumps(steps["Train"])
     assert "ProcessingOutputConfig.Outputs['test']" in json.dumps(steps["Evaluate"])
+
+
+def test_training_script_accepts_the_pipeline_hyperparameters(steps):
+    source = (Path(__file__).parent.parent / "ml" / "train.py").read_text()
+    names = [
+        n for n in steps["Train"]["Arguments"]["HyperParameters"] if not n.startswith("sagemaker_")
+    ]
+    assert names and all(len(n) > 1 and f'"--{n}"' in source for n in names)

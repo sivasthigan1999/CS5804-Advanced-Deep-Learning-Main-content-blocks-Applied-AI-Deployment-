@@ -98,7 +98,8 @@ def build_pipeline(boto_session, role, bucket, name, package_group):
         role=role,
         instance_count=1,
         instance_type=training_instance,
-        hyperparameters={"target-recall": 0.88, "c": 1.0},
+        # SageMaker passes one-letter names as "-x", which argparse does not match to "--x".
+        hyperparameters={"target-recall": 0.88, "inverse-regularization": 1.0},
         output_path=f"s3://{bucket}/models",
         max_run=900,
         sagemaker_session=session,

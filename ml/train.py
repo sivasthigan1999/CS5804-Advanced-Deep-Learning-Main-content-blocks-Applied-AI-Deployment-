@@ -27,8 +27,10 @@ def model_matrix(frame):
     return np.array([to_model_row(record) for record in frame.to_dict("records")])
 
 
-def train(train_frame, validation_frame, target_recall, c):
-    model = make_pipeline(StandardScaler(), LogisticRegression(C=c, max_iter=1000))
+def train(train_frame, validation_frame, target_recall, inverse_regularization):
+    model = make_pipeline(
+        StandardScaler(), LogisticRegression(C=inverse_regularization, max_iter=1000)
+    )
     model.fit(model_matrix(train_frame), train_frame[TARGET])
     probability = model.predict_proba(model_matrix(validation_frame))[:, 1]
     threshold = choose_threshold(validation_frame[TARGET].to_numpy(), probability, target_recall)
@@ -51,13 +53,13 @@ if __name__ == "__main__":
     parser.add_argument("--validation", default=os.environ.get("SM_CHANNEL_VALIDATION"))
     parser.add_argument("--model-dir", default=os.environ.get("SM_MODEL_DIR"))
     parser.add_argument("--target-recall", type=float, default=0.88)
-    parser.add_argument("--c", type=float, default=1.0)
+    parser.add_argument("--inverse-regularization", type=float, default=1.0)
     args = parser.parse_args()
     bundle = train(
         pd.read_csv(Path(args.train) / "train.csv"),
         pd.read_csv(Path(args.validation) / "validation.csv"),
         args.target_recall,
-        args.c,
+        args.inverse_regularization,
     )
     save(bundle, args.model_dir)
     print(json.dumps({"threshold": round(bundle["threshold"], 4)}))

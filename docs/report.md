@@ -35,7 +35,7 @@ The rejected model reached high recall only by flagging almost everyone, so reca
 | After the call | Code checks format, priority, symptoms, numbers, PII, links and unsafe advice. Any failure discards the note. |
 
 ## 5. Local test results
-All 104 automated tests pass. They cover the gate, pipeline wiring, approval rules, rollback, redaction, output validation and dependency failures. AWS services are mocked in these tests, and the Bedrock replies in the local demonstration are simulated.
+All 105 automated tests pass. They cover the gate, pipeline wiring, approval rules, rollback, redaction, output validation and dependency failures. AWS services are mocked in these tests, and the Bedrock replies in the local demonstration are simulated.
 
 | Local scenario | Result |
 |---|---|

@@ -35,20 +35,21 @@ tests/test_ml.py::test_inference_rejects_invalid_input[change4] PASSED   [ 93%]
 tests/test_ml.py::test_inference_rejects_invalid_input[change5] PASSED   [ 96%]
 tests/test_ml.py::test_committed_dataset_matches_the_generator PASSED    [100%]
 
-============================== 30 passed in 2.25s ==============================
+============================== 30 passed in 2.42s ==============================
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
 rootdir: .
 plugins: platformdirs-4.16.0, anyio-4.17.0
-collecting ... collected 5 items
+collecting ... collected 6 items
 
-tests/test_pipeline.py::test_nothing_is_registered_outside_the_gate PASSED [ 20%]
-tests/test_pipeline.py::test_gate_registers_or_fails PASSED              [ 40%]
-tests/test_pipeline.py::test_gate_uses_every_criterion_from_the_shared_file PASSED [ 60%]
-tests/test_pipeline.py::test_new_versions_wait_for_a_person PASSED       [ 80%]
-tests/test_pipeline.py::test_test_split_reaches_only_the_evaluation PASSED [100%]
+tests/test_pipeline.py::test_nothing_is_registered_outside_the_gate PASSED [ 16%]
+tests/test_pipeline.py::test_gate_registers_or_fails PASSED              [ 33%]
+tests/test_pipeline.py::test_gate_uses_every_criterion_from_the_shared_file PASSED [ 50%]
+tests/test_pipeline.py::test_new_versions_wait_for_a_person PASSED       [ 66%]
+tests/test_pipeline.py::test_test_split_reaches_only_the_evaluation PASSED [ 83%]
+tests/test_pipeline.py::test_training_script_accepts_the_pipeline_hyperparameters PASSED [100%]
 
-============================== 5 passed in 2.21s ===============================
+============================== 6 passed in 2.17s ===============================
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
 rootdir: .
@@ -119,7 +120,7 @@ tests/test_app.py::test_unexpected_error_hides_details PASSED            [ 96%]
 tests/test_app.py::test_worst_case_dependency_time_fits_the_function_timeout PASSED [ 98%]
 tests/test_app.py::test_not_json_is_invalid PASSED                       [100%]
 
-============================== 63 passed in 0.41s ==============================
+============================== 63 passed in 0.44s ==============================
 ============================= test session starts ==============================
 platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
 rootdir: .
@@ -133,4 +134,4 @@ tests/test_release.py::test_rollback_to_previous_version_is_deployed_and_verifie
 tests/test_release.py::test_verification_detects_the_wrong_version_and_wrong_predictions PASSED [ 83%]
 tests/test_release.py::test_silent_fallback_to_the_old_config_is_reported PASSED [100%]
 
-============================== 6 passed in 1.45s ===============================
+============================== 6 passed in 1.46s ===============================

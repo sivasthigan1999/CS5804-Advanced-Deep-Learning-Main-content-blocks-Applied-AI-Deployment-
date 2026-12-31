@@ -20,7 +20,9 @@ def build(shuffle_labels):
     frame = pd.DataFrame(generate(12000, 5804, shuffle_labels))[[*FEATURE_NAMES, TARGET]]
     preprocess.check(frame)
     parts = preprocess.split(frame)
-    bundle = train.train(parts["train"], parts["validation"], target_recall=0.88, c=1.0)
+    bundle = train.train(
+        parts["train"], parts["validation"], target_recall=0.88, inverse_regularization=1.0
+    )
     return bundle, parts
 
 
