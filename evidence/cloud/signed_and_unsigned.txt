@@ -1,0 +1,44 @@
+Captured 2026-12-31T17:40:30Z: all dependencies working
+$ python scripts/invoke.py --unsigned-too
+unsigned request -> 403 {'message': 'Forbidden'}
+signed request -> 200
+{
+  "request_id": "d116981e-4abc-4aeb-9cbf-37763545278e",
+  "priority": "same_day_review",
+  "priority_source": "ml_model",
+  "red_flags": [],
+  "model": {
+    "same_day_review": true,
+    "probability": 1.0,
+    "top_factors": [
+      "diarrhoea_episodes_24h",
+      "nausea_grade",
+      "oral_intake_pct"
+    ],
+    "model_version": "model-v1"
+  },
+  "model_error": null,
+  "note": {
+    "priority": "same_day_review",
+    "summary": "The patient is 9 days post treatment, has fever, grade 3 nausea, pain score 6, grade 2 fatigue, grade 1 breathlessness, 5 diarrhoea episodes in 24 hours and is taking only 30% of usual oral intake.",
+    "symptoms": [
+      "fever",
+      "nausea",
+      "pain",
+      "fatigue",
+      "breathlessness",
+      "diarrhoea",
+      "reduced_intake"
+    ],
+    "questions_for_call": [
+      "Can you describe the fever and when it started?",
+      "How severe is the nausea on a scale of 0 to 3?",
+      "How would you rate your pain from 0 to 10?",
+      "Are you able to keep down any food or only liquids?"
+    ]
+  },
+  "note_source": "foundation_model",
+  "note_fallback_reason": null,
+  "identifiers_removed": 5,
+  "requires_nurse_confirmation": true
+}

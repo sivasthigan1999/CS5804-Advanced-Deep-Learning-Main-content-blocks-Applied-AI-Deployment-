@@ -1,0 +1,40 @@
+Captured 2026-12-31T17:40:41Z: function pointed at a model that does not exist (simulate_fm_outage.py on)
+$ python scripts/invoke.py
+signed request -> 200
+{
+  "request_id": "0fb196ae-6bf8-479e-bdeb-2c5d8c142657",
+  "priority": "same_day_review",
+  "priority_source": "ml_model",
+  "red_flags": [],
+  "model": {
+    "same_day_review": true,
+    "probability": 1.0,
+    "top_factors": [
+      "diarrhoea_episodes_24h",
+      "nausea_grade",
+      "oral_intake_pct"
+    ],
+    "model_version": "model-v1"
+  },
+  "model_error": null,
+  "note": {
+    "priority": "same_day_review",
+    "summary": "Automatic summary. Temperature 37.7 C, 9 days after treatment. Symptoms reported: fever, nausea, pain, fatigue, breathlessness, diarrhoea, reduced intake. Red flags: none. Read the original patient message before calling.",
+    "symptoms": [
+      "fever",
+      "nausea",
+      "pain",
+      "fatigue",
+      "breathlessness",
+      "diarrhoea",
+      "reduced_intake"
+    ],
+    "questions_for_call": [
+      "Have any symptoms changed since the check-in was sent?"
+    ]
+  },
+  "note_source": "template",
+  "note_fallback_reason": "fm_ValidationException",
+  "identifiers_removed": 5,
+  "requires_nurse_confirmation": true
+}

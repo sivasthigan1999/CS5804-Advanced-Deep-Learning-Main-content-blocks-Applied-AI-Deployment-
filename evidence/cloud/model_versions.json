@@ -1,0 +1,22 @@
+[
+  {
+    "ModelPackageVersion": 1,
+    "ModelApprovalStatus": "Approved",
+    "ApprovalDescription": "All six release criteria passed; reviewed by the project author for prototype use on synthetic data.",
+    "CreationTime": "2026-12-31 21:45:07.748000+05:30",
+    "ModelMetrics": {
+      "ModelQuality": {
+        "Statistics": {
+          "ContentType": "application/json",
+          "S3Uri": "s3://cs5804-triage-<account-id>-ap-south-1/evaluations/eg3v7enpofv2/evaluation.json"
+        }
+      },
+      "Bias": {},
+      "Explainability": {}
+    },
+    "CustomerMetadataProperties": {
+      "input_data": "s3://cs5804-triage-<account-id>-ap-south-1/datasets/70bbc58867bb/checkins.csv",
+      "source_commit": "62792a5c74efcd5d58b552251fb67a0f5f01bf93"
+    }
+  }
+]

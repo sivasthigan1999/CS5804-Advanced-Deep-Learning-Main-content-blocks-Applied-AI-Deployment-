@@ -1,0 +1,170 @@
+[
+  {
+    "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/oncology-triage/execution/eg3v7enpofv2",
+    "StartTime": "2026-12-31 21:38:17.784000+05:30",
+    "PipelineExecutionStatus": "Succeeded",
+    "PipelineExecutionDisplayName": "execution-1798733297838",
+    "Steps": [
+      {
+        "StepName": "Preprocess",
+        "StartTime": "2026-12-31 21:38:18.691000+05:30",
+        "EndTime": "2026-12-31 21:40:50.818000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-eg3v7enpofv2-Preprocess-IZRmp5NCtZ"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Train",
+        "StartTime": "2026-12-31 21:40:51.128000+05:30",
+        "EndTime": "2026-12-31 21:42:32.132000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "TrainingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:training-job/pipelines-eg3v7enpofv2-Train-7MPPQIFNX7"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Evaluate",
+        "StartTime": "2026-12-31 21:42:32.421000+05:30",
+        "EndTime": "2026-12-31 21:45:05.413000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-eg3v7enpofv2-Evaluate-pkgcaXW3yU"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "ReleaseGate",
+        "StartTime": "2026-12-31 21:45:06.344000+05:30",
+        "EndTime": "2026-12-31 21:45:06.505000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "Condition": {
+            "Outcome": "True"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Register-RegisterModel",
+        "StartTime": "2026-12-31 21:45:06.835000+05:30",
+        "EndTime": "2026-12-31 21:45:07.803000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "RegisterModel": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/oncology-triage/1"
+          }
+        },
+        "AttemptCount": 1
+      }
+    ]
+  },
+  {
+    "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/oncology-triage/execution/oy05hvj46y91",
+    "StartTime": "2026-12-31 21:26:35.539000+05:30",
+    "PipelineExecutionStatus": "Failed",
+    "PipelineExecutionDisplayName": "execution-1798732595640",
+    "PipelineExecutionFailureReason": "Step failure: One or multiple steps failed.",
+    "Steps": [
+      {
+        "StepName": "Preprocess",
+        "StartTime": "2026-12-31 21:26:36.762000+05:30",
+        "EndTime": "2026-12-31 21:29:09.067000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-oy05hvj46y91-Preprocess-GuwkzLPwmy"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Train",
+        "StartTime": "2026-12-31 21:29:09.997000+05:30",
+        "EndTime": "2026-12-31 21:33:21.062000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "TrainingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:training-job/pipelines-oy05hvj46y91-Train-TAaEI9rw6f"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Evaluate",
+        "StartTime": "2026-12-31 21:33:21.463000+05:30",
+        "EndTime": "2026-12-31 21:35:54.199000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-oy05hvj46y91-Evaluate-nXV932DlU7"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "ReleaseGate",
+        "StartTime": "2026-12-31 21:35:54.748000+05:30",
+        "EndTime": "2026-12-31 21:35:54.974000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "Condition": {
+            "Outcome": "True"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Register-RegisterModel",
+        "StartTime": "2026-12-31 21:35:55.488000+05:30",
+        "EndTime": "2026-12-31 21:35:56.875000+05:30",
+        "StepStatus": "Failed",
+        "FailureReason": "ClientError: Failed to invoke sagemaker:CreateModelPackageGroup. Error Details: User: arn:aws:sts::<account-id>:assumed-role/cs5804-triage-sagemaker/sagemaker-pipeline-oy05hvj46y91-Register-RegisterMod is not authorized to perform: sagemaker:CreateModelPackageGroup on resource: arn:aws:sagemaker:ap-south-1:<account-id>:model-package-group/oncology-triage because no identity-based policy allows the sagemaker:CreateModelPackageGroup action",
+        "Metadata": {},
+        "AttemptCount": 1
+      }
+    ]
+  },
+  {
+    "PipelineExecutionArn": "arn:aws:sagemaker:ap-south-1:<account-id>:pipeline/oncology-triage/execution/am0m9igxoaix",
+    "StartTime": "2026-12-31 21:21:19.470000+05:30",
+    "PipelineExecutionStatus": "Failed",
+    "PipelineExecutionDisplayName": "execution-1798732279525",
+    "PipelineExecutionFailureReason": "Step failure: One or multiple steps failed.",
+    "Steps": [
+      {
+        "StepName": "Preprocess",
+        "StartTime": "2026-12-31 21:21:20.318000+05:30",
+        "EndTime": "2026-12-31 21:23:53.274000+05:30",
+        "StepStatus": "Succeeded",
+        "Metadata": {
+          "ProcessingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:processing-job/pipelines-am0m9igxoaix-Preprocess-uewR05LxAe"
+          }
+        },
+        "AttemptCount": 1
+      },
+      {
+        "StepName": "Train",
+        "StartTime": "2026-12-31 21:23:53.612000+05:30",
+        "EndTime": "2026-12-31 21:25:39.209000+05:30",
+        "StepStatus": "Failed",
+        "FailureReason": "ClientError: AlgorithmError: ExecuteUserScriptError:\nExitCode 2\nErrorMessage \"\"\nCommand \"/usr/bin/python train.py -c 1.0 --target-recall 0.88\", exit code: 1",
+        "Metadata": {
+          "TrainingJob": {
+            "Arn": "arn:aws:sagemaker:ap-south-1:<account-id>:training-job/pipelines-am0m9igxoaix-Train-UpT7Cd9Amj"
+          }
+        },
+        "AttemptCount": 1
+      }
+    ]
+  }
+]

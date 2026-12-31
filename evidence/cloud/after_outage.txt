@@ -1,0 +1,42 @@
+Captured 2026-12-31T17:40:45Z: after simulate_fm_outage.py off
+$ python scripts/invoke.py
+signed request -> 200
+{
+  "request_id": "3bbcd08b-1748-4c26-b84d-6584a7b3d6c6",
+  "priority": "same_day_review",
+  "priority_source": "ml_model",
+  "red_flags": [],
+  "model": {
+    "same_day_review": true,
+    "probability": 1.0,
+    "top_factors": [
+      "diarrhoea_episodes_24h",
+      "nausea_grade",
+      "oral_intake_pct"
+    ],
+    "model_version": "model-v1"
+  },
+  "model_error": null,
+  "note": {
+    "priority": "same_day_review",
+    "summary": "Day 9 post treatment, the patient reports fever, nausea, pain score 6, fatigue, mild breathlessness, diarrhoea 5 times in 24h, and oral intake at 30%.",
+    "symptoms": [
+      "fever",
+      "nausea",
+      "pain",
+      "fatigue",
+      "breathlessness",
+      "diarrhoea",
+      "reduced_intake"
+    ],
+    "questions_for_call": [
+      "Can you describe the fever and when it started?",
+      "How would you rate your nausea on a scale of 0 to 3?",
+      "Is the pain constant or does it come in waves?"
+    ]
+  },
+  "note_source": "foundation_model",
+  "note_fallback_reason": null,
+  "identifiers_removed": 5,
+  "requires_nurse_confirmation": true
+}

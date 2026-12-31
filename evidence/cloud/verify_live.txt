@@ -1,0 +1,6 @@
+Captured 2026-12-31T17:40:29Z: version 1 live
+$ python scripts/verify_deployment.py --version 1
+endpoint oncology-triage -> oncology-triage-v1-1798738708 -> arn:aws:sagemaker:ap-south-1:<account-id>:model-package/oncology-triage/1
+clearly routine: {'probability': 0.0, 'threshold': 0.2366, 'same_day_review': False, 'top_factors': []} served by model-v1
+clearly needs review, no single red flag: {'probability': 1.0, 'threshold': 0.2366, 'same_day_review': True, 'top_factors': ['diarrhoea_episodes_24h', 'nausea_grade', 'oral_intake_pct']} served by model-v1
+verified: version 1 is live

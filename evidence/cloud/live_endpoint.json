@@ -1,0 +1,7 @@
+{
+  "endpoint": "oncology-triage",
+  "config": "oncology-triage-v1-1798738708",
+  "model_package": "arn:aws:sagemaker:ap-south-1:<account-id>:model-package/oncology-triage/1",
+  "version": 1,
+  "status": "InService"
+}
