@@ -1,0 +1,136 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
+rootdir: .
+plugins: platformdirs-4.16.0, anyio-4.17.0
+collecting ... collected 30 items
+
+tests/test_ml.py::test_good_candidate_passes_the_gate PASSED             [  3%]
+tests/test_ml.py::test_candidate_trained_on_corrupt_labels_is_rejected PASSED [  6%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-recall] PASSED [ 10%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-precision] PASSED [ 13%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-roc_auc] PASSED [ 16%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-worst_age_band_recall] PASSED [ 20%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-recall_gain_over_rules] PASSED [ 23%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[None-test_positives] PASSED [ 26%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-recall] PASSED [ 30%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-precision] PASSED [ 33%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-roc_auc] PASSED [ 36%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-worst_age_band_recall] PASSED [ 40%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-recall_gain_over_rules] PASSED [ 43%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[nan-test_positives] PASSED [ 46%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-recall] PASSED [ 50%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-precision] PASSED [ 53%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-roc_auc] PASSED [ 56%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-worst_age_band_recall] PASSED [ 60%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-recall_gain_over_rules] PASSED [ 63%]
+tests/test_ml.py::test_each_criterion_can_block_a_release_on_its_own[just below-test_positives] PASSED [ 66%]
+tests/test_ml.py::test_splits_share_no_rows PASSED                       [ 70%]
+tests/test_ml.py::test_packaged_model_serves_the_golden_cases PASSED     [ 73%]
+tests/test_ml.py::test_evaluation_reads_the_archive_format_sagemaker_produces PASSED [ 76%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change0] PASSED   [ 80%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change1] PASSED   [ 83%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change2] PASSED   [ 86%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change3] PASSED   [ 90%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change4] PASSED   [ 93%]
+tests/test_ml.py::test_inference_rejects_invalid_input[change5] PASSED   [ 96%]
+tests/test_ml.py::test_committed_dataset_matches_the_generator PASSED    [100%]
+
+============================== 30 passed in 2.25s ==============================
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
+rootdir: .
+plugins: platformdirs-4.16.0, anyio-4.17.0
+collecting ... collected 5 items
+
+tests/test_pipeline.py::test_nothing_is_registered_outside_the_gate PASSED [ 20%]
+tests/test_pipeline.py::test_gate_registers_or_fails PASSED              [ 40%]
+tests/test_pipeline.py::test_gate_uses_every_criterion_from_the_shared_file PASSED [ 60%]
+tests/test_pipeline.py::test_new_versions_wait_for_a_person PASSED       [ 80%]
+tests/test_pipeline.py::test_test_split_reaches_only_the_evaluation PASSED [100%]
+
+============================== 5 passed in 2.21s ===============================
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
+rootdir: .
+plugins: platformdirs-4.16.0, anyio-4.17.0
+collecting ... collected 63 items
+
+tests/test_app.py::test_valid_note_is_returned PASSED                    [  1%]
+tests/test_app.py::test_no_identifier_reaches_the_model_or_the_logs PASSED [  3%]
+tests/test_app.py::test_structured_identifiers_are_detected[a.b@example.org] PASSED [  4%]
+tests/test_app.py::test_structured_identifiers_are_detected[077 555 0199] PASSED [  6%]
+tests/test_app.py::test_structured_identifiers_are_detected[+94 (77) 555-0199] PASSED [  7%]
+tests/test_app.py::test_structured_identifiers_are_detected[0775550199] PASSED [  9%]
+tests/test_app.py::test_structured_identifiers_are_detected[901234567V] PASSED [ 11%]
+tests/test_app.py::test_structured_identifiers_are_detected[199012345678] PASSED [ 12%]
+tests/test_app.py::test_structured_identifiers_are_detected[MRN: 99812] PASSED [ 14%]
+tests/test_app.py::test_structured_identifiers_are_detected[14/03/1968] PASSED [ 15%]
+tests/test_app.py::test_structured_identifiers_are_detected[1968-03-14] PASSED [ 17%]
+tests/test_app.py::test_structured_identifiers_are_detected[4111 1111 1111 1111] PASSED [ 19%]
+tests/test_app.py::test_structured_identifiers_are_detected[https://example.org/x] PASSED [ 20%]
+tests/test_app.py::test_clinical_text_is_not_redacted[temperature 38.4 since 3 days] PASSED [ 22%]
+tests/test_app.py::test_clinical_text_is_not_redacted[pain 6 out of 10] PASSED [ 23%]
+tests/test_app.py::test_clinical_text_is_not_redacted[sick 5 times in 24 hours] PASSED [ 25%]
+tests/test_app.py::test_model_is_not_called_when_redaction_is_unreliable[I feel sick-redaction0-pii_detection_unavailable] PASSED [ 26%]
+tests/test_app.py::test_model_is_not_called_when_redaction_is_unreliable[\u0db8\u0da7 \u0d85\u0dc3\u0db1\u0dd3\u0db4\u0dba\u0dd2-redaction1-unsupported_language] PASSED [ 28%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change0-priority_changed] PASSED [ 30%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change1-symptoms_mismatch] PASSED [ 31%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change2-symptoms_mismatch] PASSED [ 33%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change3-summary_length] PASSED [ 34%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change4-questions_format] PASSED [ 36%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change5-wrong_fields] PASSED [ 38%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change6-ungrounded_number] PASSED [ 39%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change7-pii_in_output] PASSED [ 41%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change8-pii_in_output] PASSED [ 42%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change9-markup_or_link] PASSED [ 44%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change10-medication_advice] PASSED [ 46%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change11-medication_advice] PASSED [ 47%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change12-diagnosis] PASSED [ 49%]
+tests/test_app.py::test_unsafe_or_wrong_notes_never_reach_the_nurse[change13-false_reassurance] PASSED [ 50%]
+tests/test_app.py::test_ordinary_nursing_language_is_accepted[Symptoms started 3 days after treatment and are getting worse.] PASSED [ 52%]
+tests/test_app.py::test_ordinary_nursing_language_is_accepted[Can the patient take fluids without vomiting?] PASSED [ 53%]
+tests/test_app.py::test_ordinary_nursing_language_is_accepted[Has the patient been able to take their usual tablets?] PASSED [ 55%]
+tests/test_app.py::test_ordinary_nursing_language_is_accepted[Does the patient have any signs of infection at the line site?] PASSED [ 57%]
+tests/test_app.py::test_invalid_output_is_retried_once PASSED            [ 58%]
+tests/test_app.py::test_no_retry_when_time_is_short PASSED               [ 60%]
+tests/test_app.py::test_guardrail_block_reports_policy_but_not_matched_text PASSED [ 61%]
+tests/test_app.py::test_untrusted_message_is_marked_for_the_guardrail PASSED [ 63%]
+tests/test_app.py::test_model_is_not_called_without_a_guardrail PASSED   [ 65%]
+tests/test_app.py::test_foundation_model_failure_keeps_priority_and_uses_template[error0-fm_ThrottlingException] PASSED [ 66%]
+tests/test_app.py::test_foundation_model_failure_keeps_priority_and_uses_template[error1-fm_AccessDeniedException] PASSED [ 68%]
+tests/test_app.py::test_foundation_model_failure_keeps_priority_and_uses_template[error2-fm_ReadTimeoutError] PASSED [ 69%]
+tests/test_app.py::test_foundation_model_failure_keeps_priority_and_uses_template[error3-stop_reason:max_tokens] PASSED [ 71%]
+tests/test_app.py::test_ml_endpoint_failure_is_never_routine PASSED      [ 73%]
+tests/test_app.py::test_template_note_passes_the_same_validation PASSED  [ 74%]
+tests/test_app.py::test_rules_can_raise_but_not_lower_the_priority PASSED [ 76%]
+tests/test_app.py::test_message_red_flags[I can\u2019t breathe] PASSED   [ 77%]
+tests/test_app.py::test_message_red_flags[chest pain] PASSED             [ 79%]
+tests/test_app.py::test_message_red_flags[there is blood in my stool] PASSED [ 80%]
+tests/test_app.py::test_message_red_flags[I want to die] PASSED          [ 82%]
+tests/test_app.py::test_bad_requests_are_rejected_without_echoing_data[changes0] PASSED [ 84%]
+tests/test_app.py::test_bad_requests_are_rejected_without_echoing_data[changes1] PASSED [ 85%]
+tests/test_app.py::test_bad_requests_are_rejected_without_echoing_data[changes2] PASSED [ 87%]
+tests/test_app.py::test_bad_requests_are_rejected_without_echoing_data[changes3] PASSED [ 88%]
+tests/test_app.py::test_bad_requests_are_rejected_without_echoing_data[changes4] PASSED [ 90%]
+tests/test_app.py::test_malformed_body_is_a_400[event0] PASSED           [ 92%]
+tests/test_app.py::test_malformed_body_is_a_400[event1] PASSED           [ 93%]
+tests/test_app.py::test_malformed_body_is_a_400[event2] PASSED           [ 95%]
+tests/test_app.py::test_unexpected_error_hides_details PASSED            [ 96%]
+tests/test_app.py::test_worst_case_dependency_time_fits_the_function_timeout PASSED [ 98%]
+tests/test_app.py::test_not_json_is_invalid PASSED                       [100%]
+
+============================== 63 passed in 0.41s ==============================
+============================= test session starts ==============================
+platform darwin -- Python 3.11.13, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python3.11
+rootdir: .
+plugins: platformdirs-4.16.0, anyio-4.17.0
+collecting ... collected 6 items
+
+tests/test_release.py::test_newest_approved_version_is_chosen_not_the_newest PASSED [ 16%]
+tests/test_release.py::test_unapproved_version_cannot_be_deployed PASSED [ 33%]
+tests/test_release.py::test_unknown_version_is_refused PASSED            [ 50%]
+tests/test_release.py::test_rollback_to_previous_version_is_deployed_and_verified PASSED [ 66%]
+tests/test_release.py::test_verification_detects_the_wrong_version_and_wrong_predictions PASSED [ 83%]
+tests/test_release.py::test_silent_fallback_to_the_old_config_is_reported PASSED [100%]
+
+============================== 6 passed in 1.45s ===============================

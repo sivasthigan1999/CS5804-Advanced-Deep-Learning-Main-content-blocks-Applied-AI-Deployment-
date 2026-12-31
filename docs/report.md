@@ -1,0 +1,73 @@
+# Oncology symptom check-in triage: deployment report
+
+CS5804 Applied AI Deployment
+
+> **Draft status.** Sections 1 to 5 describe the implementation and its local test results. Section 6 is for the AWS results. Every `[TO FILL]` must be replaced with an observed value, and this box removed, before submission.
+
+## 1. Use case
+Patients having chemotherapy send symptom check-ins from home, and day-unit nurses decide whom to call first. A custom ML model predicts whether a check-in needs same-day review. A managed foundation model drafts the handover note for the call. Fixed red-flag rules can raise the priority but never lower it, and a nurse confirms every result. All data is synthetic.
+
+## 2. Architecture
+![Architecture](architecture.png)
+
+The design separates model release from request handling. SageMaker Pipelines trains and evaluates candidates, the Model Registry holds versions for approval, and a separate GitHub Actions workflow deploys approved versions to a serverless endpoint. At request time, API Gateway checks the caller's IAM signature. A Lambda function then sets the priority, removes identifiers, calls Claude Opus 5.5 on Amazon Bedrock through a guardrail, and validates the output.
+
+## 3. Release gate
+The dataset has 12,000 synthetic check-ins, split 60/20/20 into training, validation and test data. The decision threshold is chosen on validation data and the gate is applied to test data. Two candidates were run locally through the same preprocessing, training and evaluation code that the pipeline uses.
+
+| Metric | Minimum | Project dataset | Shuffled labels |
+|---|---|---|---|
+| Recall | 0.85 | 0.904 | 0.891 |
+| Precision | 0.50 | 0.726 | **0.099** |
+| ROC AUC | 0.85 | 0.988 | **0.495** |
+| Recall, worst age band | 0.75 | 0.895 | 0.884 |
+| Recall gain over rules | 0.05 | 0.240 | 0.786 |
+| Urgent test cases | 100 | 229 | 229 |
+| **Decision** | | **Eligible to register** | **Rejected** |
+
+The rejected model reached high recall only by flagging almost everyone, so recall alone would have released it. The label noise in the synthetic data was reduced during development, after early gate results were weak or borderline. The metrics therefore show that the release process works, not how a model would perform on real patients.
+
+## 4. Foundation model safety
+| Stage | Control |
+|---|---|
+| Before the call | Identity fields and exact age are not sent. Free text is redacted with patterns, known patient details and a masking Bedrock guardrail. If redaction fails, the model is not called. |
+| During the call | A second Bedrock guardrail is configured to block prompt attacks, harmful content, medication advice, diagnoses and remaining PII. |
+| After the call | Code checks format, priority, symptoms, numbers, PII, links and unsafe advice. Any failure discards the note. |
+
+## 5. Local test results
+All 104 automated tests pass. They cover the gate, pipeline wiring, approval rules, rollback, redaction, output validation and dependency failures. AWS services are mocked in these tests, and the Bedrock replies in the local demonstration are simulated.
+
+| Local scenario | Result |
+|---|---|
+| Message with five identifiers | All five replaced before the simulated model call |
+| Note containing medication advice | Discarded; template note returned |
+| Prompt injection, with a simulated guardrail block | Priority unchanged; template note returned |
+| Foundation model timeout | Priority kept; template note returned |
+| Both models unavailable | `manual_review`, never `routine` |
+
+In the prompt-injection case the patient's temperature was 38.4 C. The ML model alone did not flag it (probability 0.228, threshold 0.237), but the red-flag rule raised it to same-day review.
+
+## 6. AWS deployment results
+| Item | Observed result | Evidence |
+|---|---|---|
+| Region and deployment date | [TO FILL] | |
+| Pipeline execution status and duration | [TO FILL] | `evidence/cloud/pipeline_executions.json` |
+| Cloud gate metrics (recall, precision, ROC AUC) | [TO FILL] | Evaluation report |
+| Registered version, approval status and reason | [TO FILL] | `evidence/cloud/model_versions.json` |
+| Deployment workflow run | [TO FILL] | Link to the run |
+| Live version confirmed by verification | [TO FILL] | `evidence/cloud/live_endpoint.json` |
+| Unsigned request, signed request | [TO FILL] | Output of `invoke.py --unsigned-too` |
+| Bedrock call: note source, identifiers removed | [TO FILL] | API response |
+| Prompt injection: guardrail result | [TO FILL] | API response |
+| Simulated Bedrock outage | [TO FILL] | API response |
+| Clean-up completed | [TO FILL] | Output of `cleanup.sh` |
+
+**Problems met during deployment and how they were solved:** [TO FILL]
+
+## 7. Rollback
+Rollback uses the same workflow with an earlier approved version number. Each model artifact contains its own serving code, so both are restored together. Verification checks that the endpoint resolves to that registry version, that predictions carry its version label, and that known cases give the expected results. If verification fails, the workflow restores the previous configuration. This was tested locally against a mocked SageMaker service; the brief does not require a live rollback.
+
+## 8. Limits
+- Name detection covers English only. Mostly non-English messages are never sent to the foundation model.
+- Output checks can miss a wrong statement made in words, so a nurse must confirm each note.
+- The red-flag rules and thresholds are illustrative and have not been clinically validated.

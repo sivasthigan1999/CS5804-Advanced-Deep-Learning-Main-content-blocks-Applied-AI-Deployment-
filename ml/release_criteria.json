@@ -1,0 +1,26 @@
+{
+  "recall": {
+    "minimum": 0.85,
+    "reason": "A missed urgent check-in is the most harmful error, so recall is the primary criterion."
+  },
+  "precision": {
+    "minimum": 0.5,
+    "reason": "At least one in two alerts must be real, otherwise nurses learn to ignore the queue."
+  },
+  "roc_auc": {
+    "minimum": 0.85,
+    "reason": "The model must rank patients well overall, not only at the chosen threshold."
+  },
+  "worst_age_band_recall": {
+    "minimum": 0.75,
+    "reason": "Average recall must not hide poor performance for one age group."
+  },
+  "recall_gain_over_rules": {
+    "minimum": 0.05,
+    "reason": "The model must find clearly more urgent check-ins than the fixed red-flag rules alone."
+  },
+  "test_positives": {
+    "minimum": 100,
+    "reason": "Fewer urgent examples would make the recall estimate too uncertain to release on."
+  }
+}

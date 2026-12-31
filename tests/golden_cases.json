@@ -1,0 +1,12 @@
+[
+  {
+    "name": "clearly routine",
+    "record": {"age": 58, "cycle_number": 2, "days_since_treatment": 20, "temperature_c": 36.7, "nausea_grade": 0, "pain_score": 1, "fatigue_grade": 1, "breathlessness_grade": 0, "diarrhoea_episodes_24h": 0, "oral_intake_pct": 90, "recent_admission": 0},
+    "same_day_review": false
+  },
+  {
+    "name": "clearly needs review, no single red flag",
+    "record": {"age": 58, "cycle_number": 2, "days_since_treatment": 9, "temperature_c": 37.7, "nausea_grade": 3, "pain_score": 6, "fatigue_grade": 2, "breathlessness_grade": 1, "diarrhoea_episodes_24h": 5, "oral_intake_pct": 30, "recent_admission": 0},
+    "same_day_review": true
+  }
+]

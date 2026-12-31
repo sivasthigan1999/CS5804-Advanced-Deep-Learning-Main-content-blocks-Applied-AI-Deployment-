@@ -1,0 +1,11 @@
+# Python 3.11. scikit-learn matches the SageMaker 1.4-2 container used for training and serving.
+boto3==1.45.11
+sagemaker==2.253.1
+scikit-learn==1.4.2
+numpy==1.26.4
+pandas==2.0.3
+joblib==1.6.0
+pytest==9.2.0
+moto==5.2.7
+cfn-lint==1.64.0
+ruff==0.17.8

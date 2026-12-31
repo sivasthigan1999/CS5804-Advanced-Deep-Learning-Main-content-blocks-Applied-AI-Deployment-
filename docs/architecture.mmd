@@ -1,0 +1,25 @@
+flowchart TB
+  subgraph release["Model release (GitHub Actions + SageMaker)"]
+    direction LR
+    repo["GitHub repository"] -->|"workflow 2, OIDC"| prep["Preprocess"]
+    prep --> train["Train"] --> eval["Evaluate"] --> gate{"Release gate"}
+    gate -->|"fail"| reject["FailStep: not registered"]
+    gate -->|"pass"| registry[("Model Registry<br/>pending approval")]
+    registry -->|"person approves"| approved["Approved version"]
+    approved -->|"workflow 3, separate"| deploy["Deploy and verify<br/>older version = rollback"]
+  end
+  subgraph runtime["Triage request"]
+    direction LR
+    client["Clinic system"] -->|"SigV4-signed HTTPS"| api["API Gateway<br/>IAM authorisation"]
+    api --> rules["Lambda<br/>red-flag rules + priority"]
+    rules --> redact["Redact PII<br/>rules + masking guardrail"]
+    redact --> fm["Claude on Bedrock<br/>+ Guardrail"]
+    fm --> validate{"Validate output"}
+    validate -->|"valid"| nurse["Nurse confirms"]
+    validate -->|"unsafe or invalid"| template["Template note"]
+    redact -.->|"redaction fails"| template
+    fm -.->|"blocked, timeout, error"| template
+    template --> nurse
+  end
+  deploy ==> endpoint["SageMaker serverless endpoint"]
+  rules <-->|"score; if down: manual review"| endpoint

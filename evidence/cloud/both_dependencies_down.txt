@@ -1,0 +1,31 @@
+Captured 2026-12-31T15:51:56Z, before the ML endpoint existed and before Bedrock model access was granted
+unsigned request -> 403 {'message': 'Forbidden'}
+signed request -> 200
+{
+  "request_id": "526eb9f2-ce42-415e-90f2-f8ee7db477d0",
+  "priority": "manual_review",
+  "priority_source": "model_unavailable",
+  "red_flags": [],
+  "model": null,
+  "model_error": "ValidationError",
+  "note": {
+    "priority": "manual_review",
+    "summary": "Automatic summary. Temperature 37.7 C, 9 days after treatment. Symptoms reported: fever, nausea, pain, fatigue, breathlessness, diarrhoea, reduced intake. Red flags: none. Read the original patient message before calling.",
+    "symptoms": [
+      "fever",
+      "nausea",
+      "pain",
+      "fatigue",
+      "breathlessness",
+      "diarrhoea",
+      "reduced_intake"
+    ],
+    "questions_for_call": [
+      "Have any symptoms changed since the check-in was sent?"
+    ]
+  },
+  "note_source": "template",
+  "note_fallback_reason": "fm_AccessDeniedException",
+  "identifiers_removed": 4,
+  "requires_nurse_confirmation": true
+}

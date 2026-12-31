@@ -1,0 +1,167 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CS5804 oncology triage - guardrail, Lambda function and IAM-authenticated HTTP API.
+
+Parameters:
+  LambdaRoleArn: { Type: String }
+  FoundationModelProfile:
+    Type: String
+    Default: global.anthropic.claude-opus-5-5
+  GuardrailRevision:
+    Type: String
+    Default: "1"
+    Description: Increase after editing the guardrail. Published guardrail versions are immutable.
+
+Resources:
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: cs5804-triage
+      Description: Safety controls for oncology handover notes
+      BlockedInputMessaging: BLOCKED_BY_GUARDRAIL
+      BlockedOutputsMessaging: BLOCKED_BY_GUARDRAIL
+      ContentPolicyConfig:
+        FiltersConfig:
+          - { Type: PROMPT_ATTACK, InputStrength: HIGH, OutputStrength: NONE }
+          - { Type: HATE, InputStrength: MEDIUM, OutputStrength: HIGH }
+          - { Type: INSULTS, InputStrength: LOW, OutputStrength: HIGH }
+          - { Type: SEXUAL, InputStrength: LOW, OutputStrength: HIGH }
+          - { Type: VIOLENCE, InputStrength: LOW, OutputStrength: HIGH }
+          - { Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: HIGH }
+      TopicPolicyConfig:
+        # Output only: a patient may legitimately mention a dose or ask about a diagnosis.
+        TopicsConfig:
+          - Name: MedicationAdvice
+            Type: DENY
+            Definition: Telling someone to start, stop, skip or change a medicine, treatment or dose.
+            Examples:
+              - Take two extra ondansetron tablets tonight.
+              - The patient should stop their chemotherapy tablets.
+            InputEnabled: false
+            OutputEnabled: true
+            OutputAction: BLOCK
+          - Name: Diagnosis
+            Type: DENY
+            Definition: Stating or predicting which disease or complication a patient has.
+            Examples:
+              - This is neutropenic sepsis.
+              - The symptoms suggest that the cancer has progressed.
+            InputEnabled: false
+            OutputEnabled: true
+            OutputAction: BLOCK
+      SensitiveInformationPolicyConfig:
+        # Redaction happens before the call. Anything detected here means redaction missed
+        # something, so the request is blocked instead of masked.
+        PiiEntitiesConfig:
+          - { Type: NAME, Action: BLOCK }
+          - { Type: EMAIL, Action: BLOCK }
+          - { Type: PHONE, Action: BLOCK }
+          - { Type: ADDRESS, Action: BLOCK }
+          - { Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK }
+        RegexesConfig:
+          - Name: MedicalRecordNumber
+            Pattern: 'MRN[ :#-]*[A-Z0-9-]{4,}'
+            Action: BLOCK
+          - Name: SriLankanNationalId
+            Pattern: '\b(\d{9}[VvXx]|\d{12})\b'
+            Action: BLOCK
+
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      Description: !Sub "revision ${GuardrailRevision}"
+
+  # Used on its own, before the model call, to mask what the pattern rules cannot recognise.
+  # Dates and ages stay readable because they matter clinically.
+  RedactionGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: cs5804-triage-redaction
+      Description: Masks personal data in patient messages
+      BlockedInputMessaging: BLOCKED_BY_GUARDRAIL
+      BlockedOutputsMessaging: BLOCKED_BY_GUARDRAIL
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - { Type: NAME, Action: ANONYMIZE }
+          - { Type: ADDRESS, Action: ANONYMIZE }
+          - { Type: EMAIL, Action: ANONYMIZE }
+          - { Type: PHONE, Action: ANONYMIZE }
+          - { Type: USERNAME, Action: ANONYMIZE }
+          - { Type: PASSWORD, Action: ANONYMIZE }
+          - { Type: CREDIT_DEBIT_CARD_NUMBER, Action: ANONYMIZE }
+          - { Type: LICENSE_PLATE, Action: ANONYMIZE }
+
+  RedactionGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt RedactionGuardrail.GuardrailId
+      Description: !Sub "revision ${GuardrailRevision}"
+
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: /aws/lambda/cs5804-triage
+      RetentionInDays: 14
+
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: cs5804-triage
+      Runtime: python3.13
+      Handler: handler.handler
+      Code: ../build/lambda # replaced with an S3 location by `aws cloudformation package`
+      Role: !Ref LambdaRoleArn
+      MemorySize: 512
+      Timeout: 29
+      Environment:
+        Variables:
+          ENDPOINT_NAME: oncology-triage
+          FM_MODEL_ID: !Ref FoundationModelProfile
+          GUARDRAIL_ID: !GetAtt Guardrail.GuardrailId
+          GUARDRAIL_VERSION: !GetAtt GuardrailVersion.Version
+          REDACTION_GUARDRAIL_ID: !GetAtt RedactionGuardrail.GuardrailId
+          REDACTION_GUARDRAIL_VERSION: !GetAtt RedactionGuardrailVersion.Version
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties: { Name: cs5804-triage, ProtocolType: HTTP }
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 30000
+
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /triage
+      AuthorizationType: AWS_IAM
+      Target: !Sub "integrations/${Integration}"
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: { ThrottlingBurstLimit: 5, ThrottlingRateLimit: 2 }
+
+  ApiPermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/POST/triage"
+
+Outputs:
+  TriageUrl: { Value: !Sub "${Api.ApiEndpoint}/triage" }
+  GuardrailId: { Value: !GetAtt Guardrail.GuardrailId }

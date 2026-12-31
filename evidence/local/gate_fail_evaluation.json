@@ -1,0 +1,62 @@
+{
+  "metrics": {
+    "recall": 0.8908296943231441,
+    "precision": 0.09874152952565343,
+    "roc_auc": 0.4950106505162332,
+    "worst_age_band_recall": 0.8837209302325582,
+    "recall_gain_over_rules": 0.7860262008733624,
+    "test_positives": 229
+  },
+  "context": {
+    "threshold": 0.08367296113930174,
+    "flagged_rate": 0.8608333333333333,
+    "rules_recall": 0.10480349344978165,
+    "recall_by_age_band": {
+      "18-49": 0.8974358974358975,
+      "50-69": 0.8837209302325582,
+      "70+": 0.9016393442622951
+    },
+    "test_rows": 2400
+  },
+  "gate": {
+    "passed": false,
+    "checks": [
+      {
+        "metric": "recall",
+        "value": 0.8908296943231441,
+        "minimum": 0.85,
+        "passed": true
+      },
+      {
+        "metric": "precision",
+        "value": 0.09874152952565343,
+        "minimum": 0.5,
+        "passed": false
+      },
+      {
+        "metric": "roc_auc",
+        "value": 0.4950106505162332,
+        "minimum": 0.85,
+        "passed": false
+      },
+      {
+        "metric": "worst_age_band_recall",
+        "value": 0.8837209302325582,
+        "minimum": 0.75,
+        "passed": true
+      },
+      {
+        "metric": "recall_gain_over_rules",
+        "value": 0.7860262008733624,
+        "minimum": 0.05,
+        "passed": true
+      },
+      {
+        "metric": "test_positives",
+        "value": 229,
+        "minimum": 100,
+        "passed": true
+      }
+    ]
+  }
+}

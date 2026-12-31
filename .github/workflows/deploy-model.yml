@@ -1,0 +1,48 @@
+name: 3 - Deploy or roll back model
+
+# Separate from training. Only versions with the status Approved can be deployed.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Approved version to deploy. Empty = newest approved. Older number = rollback.
+        required: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: deploy-model
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    env:
+      SAGEMAKER_ROLE_ARN: ${{ vars.SAGEMAKER_ROLE_ARN }}
+      REQUESTED_VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install boto3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Deploy
+        id: deploy
+        run: |
+          if [[ -n "$REQUESTED_VERSION" ]]; then
+            python scripts/deploy_model.py --version "$REQUESTED_VERSION"
+          else
+            python scripts/deploy_model.py
+          fi
+      - name: Verify the live version
+        id: verify
+        run: python scripts/verify_deployment.py --version "${{ steps.deploy.outputs.version }}"
+      - name: Restore the previous model if verification failed
+        if: failure() && steps.verify.outcome == 'failure' && steps.deploy.outputs.previous_config != ''
+        run: python scripts/deploy_model.py --restore-config "${{ steps.deploy.outputs.previous_config }}"
