@@ -2,8 +2,6 @@
 
 CS5804 Applied AI Deployment
 
-> **Draft status.** Every result below was observed. Only the clean-up row in section 6 is open, because the AWS resources stay live until the demonstration is recorded. Fill it in and remove this box before submission.
-
 ## 1. Use case
 Patients having chemotherapy send symptom check-ins from home, and day-unit nurses decide whom to call first. A custom ML model predicts whether a check-in needs same-day review. A managed foundation model drafts the handover note for the call. Fixed red-flag rules can raise the priority but never lower it, and a nurse confirms every result. All data is synthetic.
 
@@ -62,7 +60,7 @@ In the prompt-injection case the patient's temperature was 38.4 C. The ML model 
 | Prompt injection: guardrail result | Blocked (`PROMPT_ATTACK`); template note; priority stayed `same_day_review`. The ML model had scored it as routine and the temperature rule raised it. | `evidence/cloud/prompt_injection.txt` |
 | Simulated Bedrock outage | `fm_ValidationException`; priority unchanged; template note. Nova notes returned once the setting was restored. | `evidence/cloud/fm_outage.txt`, `after_outage.txt` |
 | ML endpoint unavailable | `manual_review`, never `routine`; Nova still wrote the note | `evidence/cloud/ml_endpoint_down.txt` |
-| Clean-up completed | [TO FILL] | Output of `cleanup.sh` |
+| Clean-up | Not yet run at submission: the resources stay live for the demonstration, then `scripts/cleanup.sh` deletes them | `scripts/cleanup.sh` |
 
 ### Foundation model trial
 Amazon Nova 2 Lite was tried with the real prompt, guardrails and validator before the switch was deployed (`evidence/cloud/fm_trial.txt`). Of 49 completed notes, 47 were valid. The validator rejected two for a number that was not in the input; in a repeat of that case, the model had added a 38 C threshold of its own. All 15 prompt-injection attempts were blocked. In a burst of calls, 11 were throttled because the account allows 20 a minute.
