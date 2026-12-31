@@ -71,17 +71,18 @@ aws cloudformation describe-stacks --stack-name cs5804-triage-bootstrap \
 
 If the account already has the GitHub OIDC provider, add `CreateGitHubOidcProvider=false`.
 
-**2. Configure GitHub.** Under *Settings > Secrets and variables > Actions > Variables*, add the
-values below. They are identifiers, not secrets; no AWS key is stored in GitHub.
+**2. Configure GitHub.** Add these under *Settings > Secrets and variables > Actions*. None of them
+is a credential, and no AWS key is stored in GitHub. The ones that contain the AWS account ID are
+kept as secrets so that GitHub masks them in public workflow logs.
 
-| Variable | Value |
-|---|---|
-| `AWS_REGION` | `ap-south-1` |
-| `AWS_GITHUB_ROLE_ARN` | output `GitHubRoleArn` |
-| `SAGEMAKER_ROLE_ARN` | output `SageMakerRoleArn` |
-| `LAMBDA_ROLE_ARN` | output `LambdaRoleArn` |
-| `ARTIFACT_BUCKET` | output `ArtifactBucket` |
-| `TRAINING_INSTANCE` | optional; an instance type your account has training quota for (default `ml.m5.large`) |
+| Name | Kind | Value |
+|---|---|---|
+| `AWS_REGION` | variable | `ap-south-1` |
+| `TRAINING_INSTANCE` | variable, optional | an instance type with training quota (default `ml.m5.large`) |
+| `AWS_GITHUB_ROLE_ARN` | secret | output `GitHubRoleArn` |
+| `SAGEMAKER_ROLE_ARN` | secret | output `SageMakerRoleArn` |
+| `LAMBDA_ROLE_ARN` | secret | output `LambdaRoleArn` |
+| `ARTIFACT_BUCKET` | secret | output `ArtifactBucket` |
 
 Under *Settings > Environments*, create `production` and limit its deployment branches to `main`.
 This matters: the AWS role trusts that environment, so other branches must not be able to use it.

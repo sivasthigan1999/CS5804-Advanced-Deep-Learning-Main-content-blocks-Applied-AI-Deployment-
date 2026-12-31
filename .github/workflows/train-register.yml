@@ -15,12 +15,12 @@ concurrency: train-register
 
 jobs:
   train:
-    if: vars.AWS_GITHUB_ROLE_ARN != '' && github.ref == 'refs/heads/main'
+    if: vars.AWS_REGION != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      SAGEMAKER_ROLE_ARN: ${{ vars.SAGEMAKER_ROLE_ARN }}
-      ARTIFACT_BUCKET: ${{ vars.ARTIFACT_BUCKET }}
+      SAGEMAKER_ROLE_ARN: ${{ secrets.SAGEMAKER_ROLE_ARN }}
+      ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
       TRAINING_INSTANCE: ${{ vars.TRAINING_INSTANCE || 'ml.m5.large' }}
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +30,7 @@ jobs:
       - run: pytest -q tests/test_ml.py tests/test_pipeline.py
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_GITHUB_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true # logs of a public repository are public
       - run: python pipelines/run_pipeline.py

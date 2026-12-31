@@ -14,13 +14,13 @@ concurrency: deploy-app
 
 jobs:
   deploy:
-    if: vars.AWS_GITHUB_ROLE_ARN != '' && github.ref == 'refs/heads/main'
+    if: vars.AWS_REGION != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: production
     env:
-      LAMBDA_ROLE_ARN: ${{ vars.LAMBDA_ROLE_ARN }}
-      ARTIFACT_BUCKET: ${{ vars.ARTIFACT_BUCKET }}
+      LAMBDA_ROLE_ARN: ${{ secrets.LAMBDA_ROLE_ARN }}
+      ARTIFACT_BUCKET: ${{ secrets.ARTIFACT_BUCKET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +29,7 @@ jobs:
       - run: pytest -q tests/test_app.py
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_GITHUB_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_GITHUB_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true # logs of a public repository are public
       - run: ./scripts/deploy_app.sh
