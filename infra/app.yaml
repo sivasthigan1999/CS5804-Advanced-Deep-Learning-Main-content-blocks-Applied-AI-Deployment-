@@ -5,7 +5,7 @@ Parameters:
   LambdaRoleArn: { Type: String }
   FoundationModelProfile:
     Type: String
-    Default: global.anthropic.claude-opus-5-5
+    Default: global.amazon.nova-2-lite-v1:0
   GuardrailRevision:
     Type: String
     Default: "1"

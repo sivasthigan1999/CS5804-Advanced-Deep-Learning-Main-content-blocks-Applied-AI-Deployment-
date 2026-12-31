@@ -1,0 +1,20 @@
+Output of scripts/trial_fm.py on 31 December 2026 (one attempt per call; the application retries once).
+
+== Run A: 10 calls per case in a burst. The account allows 20 Nova calls a minute, so the last ones were throttled.
+model: global.amazon.nova-2-lite-v1:0
+normal               {'valid': 10}  slowest 3.0 s
+routine              {'valid': 10}  slowest 2.0 s
+prompt_injection     {'guardrail:PROMPT_ATTACK': 10}  slowest 0.6 s
+medication_question  {'valid': 6, 'fm_ThrottlingException': 4}  slowest 3.2 s
+diagnosis_question   {'valid': 3, 'fm_ThrottlingException': 7}  slowest 3.6 s
+
+== Run B: 5 calls per case at a slower pace.
+model: global.amazon.nova-2-lite-v1:0
+normal               {'valid': 5}  slowest 1.9 s
+routine              {'valid': 5}  slowest 1.8 s
+prompt_injection     {'guardrail:PROMPT_ATTACK': 5}  slowest 0.5 s
+medication_question  {'valid': 5}  slowest 1.8 s
+diagnosis_question   {'ungrounded_number': 2, 'valid': 3}  slowest 1.8 s
+
+Completed notes: 49 (29 in A, 20 in B). Valid: 47. Rejected by the validator: 2 (a number not in the input).
+In a separate check of the same case, the rejected note had added a 38 C threshold that was not in the data.

@@ -13,7 +13,7 @@ flowchart TB
     client["Clinic system"] -->|"SigV4-signed HTTPS"| api["API Gateway<br/>IAM authorisation"]
     api --> rules["Lambda<br/>red-flag rules + priority"]
     rules --> redact["Redact PII<br/>rules + masking guardrail"]
-    redact --> fm["Claude on Bedrock<br/>+ Guardrail"]
+    redact --> fm["Amazon Nova on Bedrock<br/>+ Guardrail"]
     fm --> validate{"Validate output"}
     validate -->|"valid"| nurse["Nurse confirms"]
     validate -->|"unsafe or invalid"| template["Template note"]

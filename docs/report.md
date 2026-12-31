@@ -10,7 +10,7 @@ Patients having chemotherapy send symptom check-ins from home, and day-unit nurs
 ## 2. Architecture
 ![Architecture](architecture.png)
 
-The design separates model release from request handling. SageMaker Pipelines trains and evaluates candidates, the Model Registry holds versions for approval, and a separate GitHub Actions workflow deploys approved versions to a serverless endpoint. At request time, API Gateway checks the caller's IAM signature. A Lambda function then sets the priority, removes identifiers, calls Claude Opus 5.5 on Amazon Bedrock through a guardrail, and validates the output.
+The design separates model release from request handling. SageMaker Pipelines trains and evaluates candidates, the Model Registry holds versions for approval, and a separate GitHub Actions workflow deploys approved versions to a serverless endpoint. At request time, API Gateway checks the caller's IAM signature. A Lambda function then sets the priority, removes identifiers, calls Amazon Nova 2 Lite on Amazon Bedrock through a guardrail, and validates the output.
 
 ## 3. Release gate
 The dataset has 12,000 synthetic check-ins, split 60/20/20 into training, validation and test data. The decision threshold is chosen on validation data and the gate is applied to test data. Two candidates were run locally through the same preprocessing, training and evaluation code that the pipeline uses.

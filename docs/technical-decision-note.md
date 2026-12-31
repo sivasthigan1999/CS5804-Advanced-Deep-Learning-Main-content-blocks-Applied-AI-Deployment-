@@ -16,7 +16,7 @@
 - **Before the call.** Name, record number and exact age are never sent as fields. The free-text message is redacted with patterns, the patient's known details and a masking Bedrock guardrail. If redaction fails, the FM is not called.
 - **During the call.** A second Bedrock guardrail blocks prompt attacks, harmful content, medication advice, diagnoses and any remaining PII. The note is requested as text, because guardrails do not inspect tool-call arguments.
 - **After the call.** Code checks the format, unchanged priority, complete symptom list, numbers found in the input, PII, links and unsafe advice. Any failure discards the whole note.
-- **Model choice.** Claude Opus 5.5, because the newer Opus 5.6 needs 30-day prompt retention by default, which is a poor fit for health messages.
+- **Model choice.** Amazon Nova 2 Lite. Claude Opus 5.5 was the first choice, but account access was not in place. In a trial with the real prompt and controls, 47 of 49 completed Nova notes were valid; the validator rejected two that added a number not in the input.
 
 ## Failure handling
 | Failure | Result |

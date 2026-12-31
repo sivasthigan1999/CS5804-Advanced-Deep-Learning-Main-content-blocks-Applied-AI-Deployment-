@@ -6,7 +6,7 @@ Patients having chemotherapy send symptom check-ins from home. This prototype he
 nurse decide whom to call first:
 
 - An **ML model** on a SageMaker endpoint predicts whether a check-in needs same-day review.
-- A **foundation model** (Claude Opus 5.5 on Amazon Bedrock) drafts the handover note for the call.
+- A **foundation model** (Amazon Nova 2 Lite on Amazon Bedrock) drafts the handover note for the call.
 - **Fixed red-flag rules** can raise the priority but never lower it. The foundation model has no
   influence on the priority, and a nurse confirms every result.
 
@@ -50,9 +50,8 @@ python scripts/local_demo.py     # five request scenarios, Bedrock simulated
 
 ## Deploy to AWS
 
-You need the AWS CLI, administrator access for step 1, and access to Claude Opus 5.5 in Amazon
-Bedrock (this includes submitting Anthropic's use-case form once per account). The project was
-deployed in `ap-south-1`. Set a budget alert first.
+You need the AWS CLI, administrator access for step 1, and access to Amazon Nova 2 Lite in Amazon
+Bedrock. The project was deployed in `ap-south-1`. Set a budget alert first.
 
 **1. Create the roles, bucket and model registry (once)**
 
@@ -130,7 +129,7 @@ configuration that was live before.
 
 ## Known limits
 
-- Claude is called through the global inference profile, the only one offered in `ap-south-1`, so
+- Nova is called through the global inference profile, the only one offered in `ap-south-1`, so
   requests can be processed in any AWS region. Real patient data would need a data residency review.
 - Name detection covers English only. Mostly non-English messages are never sent to Bedrock; the
   nurse gets the template note.

@@ -113,9 +113,6 @@ def call_model(client, model_id, guardrail, facts, message):
             "trace": "enabled",
         },
     }
-    if "anthropic." in model_id:
-        # A short, well-specified task: low effort keeps the call inside the API time limit.
-        request["additionalModelRequestFields"] = {"output_config": {"effort": "low"}}
     try:
         response = client.converse(**request)
     except ClientError as error:
@@ -127,7 +124,7 @@ def call_model(client, model_id, guardrail, facts, message):
         raise FoundationModelError("guardrail:" + (",".join(policies) or "unspecified"))
     if response["stopReason"] != "end_turn":
         raise FoundationModelError(f"stop_reason:{response['stopReason']}")
-    # Claude can return reasoning blocks first; only text blocks are the answer.
+    # Some models return reasoning blocks first; only text blocks are the answer.
     blocks = response["output"]["message"]["content"]
     return "".join(block["text"] for block in blocks if "text" in block)
 

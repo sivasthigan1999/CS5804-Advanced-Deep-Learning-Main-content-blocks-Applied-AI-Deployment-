@@ -17,10 +17,10 @@ Parameters:
     Description: Use false if this account already has the GitHub OIDC provider.
   FoundationModelProfile:
     Type: String
-    Default: global.anthropic.claude-opus-5-5
+    Default: global.amazon.nova-2-lite-v1:0
   FoundationModelBaseId:
     Type: String
-    Default: anthropic.claude-opus-5-5
+    Default: amazon.nova-2-lite-v1:0
 
 Conditions:
   CreateProvider: !Equals [!Ref CreateGitHubOidcProvider, "true"]

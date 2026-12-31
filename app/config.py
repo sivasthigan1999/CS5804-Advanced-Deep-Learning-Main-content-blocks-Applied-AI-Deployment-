@@ -1,7 +1,7 @@
 import os
 
 ENDPOINT_NAME = os.environ.get("ENDPOINT_NAME", "oncology-triage")
-FM_MODEL_ID = os.environ.get("FM_MODEL_ID", "global.anthropic.claude-opus-5-5")
+FM_MODEL_ID = os.environ.get("FM_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
 GUARDRAIL_ID = os.environ.get("GUARDRAIL_ID", "")
 GUARDRAIL_VERSION = os.environ.get("GUARDRAIL_VERSION", "")
 REDACTION_GUARDRAIL_ID = os.environ.get("REDACTION_GUARDRAIL_ID", "")
