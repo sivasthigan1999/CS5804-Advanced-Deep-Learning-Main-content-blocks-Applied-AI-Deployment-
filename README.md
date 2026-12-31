@@ -21,7 +21,9 @@ All data is synthetic. The rules, thresholds and model are illustrative, not cli
 | [Evidence index](evidence/README.md) | Each marking criterion with its evidence |
 | [Demo script](docs/demo-script.md) | Five-minute recording plan |
 
-**Demo video:** _link to be added after recording_
+**Demo video:** [watch (2 min 17 s)](https://github.com/sivasthigan1999/CS5804-Advanced-Deep-Learning-Main-content-blocks-Applied-AI-Deployment-/blob/main/evidence/demo.mp4) or
+[download](https://github.com/sivasthigan1999/CS5804-Advanced-Deep-Learning-Main-content-blocks-Applied-AI-Deployment-/raw/main/evidence/demo.mp4). It shows the real output of commands run against the live
+system on 31 December 2026, assembled with Claude Code and narrated by a computer-generated voice.
 
 ## Repository layout
 
@@ -142,7 +144,7 @@ configuration that was live before.
 
 - No code was copied from the workshop repository. The pipeline follows the standard AWS pattern of
   evaluate, condition and register, using the public SageMaker SDK.
-- The code and documents were produced with Claude Code, an AI coding assistant.
+- The code, documents and demo video were produced with Claude Code, an AI coding assistant.
 - **Author's own contributions:** I approved model version 1 for release after reviewing its
   evaluation results, chose to switch the foundation model to Amazon Nova 2 Lite, and authorised the
   AWS deployment. Claude Code produced the code and documents.
