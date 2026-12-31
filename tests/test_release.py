@@ -90,6 +90,20 @@ def test_verification_detects_the_wrong_version_and_wrong_predictions(sm):
     assert sum("wrong prediction" in p for p in problems) == 2
 
 
+def test_serving_code_is_importable_and_registered_settings_are_kept(sm):
+    package = resolve_approved(sm, GROUP)
+    package["InferenceSpecification"]["Containers"][0]["Environment"] = {"A": "registered"}
+    name = deploy(sm, package, ENDPOINT, ROLE, suffix="env")
+    environment = sm.describe_model(ModelName=name)["PrimaryContainer"]["Environment"]
+    assert environment == {"A": "registered", "PYTHONPATH": "/opt/ml/model/code"}
+
+
+def test_failed_endpoint_is_reported_clearly(sm, monkeypatch):
+    monkeypatch.setattr(sm, "describe_endpoint", lambda **_: {"EndpointStatus": "Failed"})
+    with pytest.raises(SystemExit, match="is Failed: delete it"):
+        release(sm)
+
+
 def test_silent_fallback_to_the_old_config_is_reported(sm):
     release(sm, version=1)
     with pytest.raises(SystemExit, match="update failed"):

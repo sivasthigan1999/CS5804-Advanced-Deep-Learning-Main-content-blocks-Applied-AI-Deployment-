@@ -35,7 +35,7 @@ The rejected model reached high recall only by flagging almost everyone, so reca
 | After the call | Code checks format, priority, symptoms, numbers, PII, links and unsafe advice. Any failure discards the note. |
 
 ## 5. Local test results
-All 105 automated tests pass. They cover the gate, pipeline wiring, approval rules, rollback, redaction, output validation and dependency failures. AWS services are mocked in these tests, and the Bedrock replies in the local demonstration are simulated.
+All 107 automated tests pass. They cover the gate, pipeline wiring, approval rules, rollback, redaction, output validation and dependency failures. AWS services are mocked in these tests, and the Bedrock replies in the local demonstration are simulated.
 
 | Local scenario | Result |
 |---|---|
@@ -50,10 +50,11 @@ In the prompt-injection case the patient's temperature was 38.4 C. The ML model 
 ## 6. AWS deployment results
 | Item | Observed result | Evidence |
 |---|---|---|
-| Region and deployment date | [TO FILL] | |
-| Pipeline execution status and duration | [TO FILL] | `evidence/cloud/pipeline_executions.json` |
-| Cloud gate metrics (recall, precision, ROC AUC) | [TO FILL] | Evaluation report |
-| Registered version, approval status and reason | [TO FILL] | `evidence/cloud/model_versions.json` |
+| Region and deployment date | `ap-south-1` (Mumbai), 31 December 2026 | |
+| Pipeline execution status and duration | Succeeded in 6 min 51 s; the release gate evaluated to true | [Workflow run](https://github.com/sivasthigan1999/CS5804-Advanced-Deep-Learning-Main-content-blocks-Applied-AI-Deployment-/actions/runs/52996438103), `evidence/cloud/pipeline_executions.json` |
+| Cloud gate metrics (recall, precision, ROC AUC) | 0.904, 0.726, 0.988; all six criteria passed | `evidence/cloud/model_versions.json` |
+| Deployment attempted before approval | Refused: "version 1 is PendingManualApproval, not Approved" | `evidence/cloud/unapproved_version_refused.txt` |
+| Registered version, approval status and reason | Version 1, Approved: "All six release criteria passed; reviewed by the project author for prototype use on synthetic data." | `evidence/cloud/model_versions.json` |
 | Deployment workflow run | [TO FILL] | Link to the run |
 | Live version confirmed by verification | [TO FILL] | `evidence/cloud/live_endpoint.json` |
 | Unsigned request, signed request | [TO FILL] | Output of `invoke.py --unsigned-too` |
@@ -62,7 +63,21 @@ In the prompt-injection case the patient's temperature was 38.4 C. The ML model 
 | Simulated Bedrock outage | [TO FILL] | API response |
 | Clean-up completed | [TO FILL] | Output of `cleanup.sh` |
 
-**Problems met during deployment and how they were solved:** [TO FILL]
+### Foundation model trial
+Amazon Nova 2 Lite was tried with the real prompt, guardrails and validator before the switch (`evidence/cloud/fm_trial.txt`). Of 49 completed notes, 47 were valid. The validator rejected two for a number that was not in the input; in a repeat of that case, the model had added a 38 C threshold of its own. All 15 prompt-injection attempts were blocked. In a burst of calls, 11 were throttled because the account allows 20 a minute.
+
+### Problems met during deployment and how they were solved
+| Problem | Solution |
+|---|---|
+| The first pipeline run failed in training: SageMaker passed the hyperparameter `C` as `-c`, which the script did not accept. | Renamed it to `inverse-regularization` and added a test. |
+| The second run passed the gate but could not register: the role lacked `CreateModelPackageGroup`. | Added that permission for the `oncology-triage` group only. |
+| The account's only training quota was for `ml.g5.xlarge`, a GPU instance the model does not need. | Made the instance type a setting and used the available quota. |
+| An organisation policy denies Amazon Comprehend, planned for finding names. | Used a masking Bedrock guardrail instead. |
+| That guardrail missed a name in the first live test, because it masks only when the text is checked as output. | Corrected the direction and made the test double behave the same way. |
+| The main guardrail blocked the placeholder `[MRN]` as if it were a person's name. | Renamed it to `[RECORD_NUMBER]`. |
+| The first model deployment failed (workflow run 53008536425): serverless containers do not run as root, and the serving code was installed where Python could not find it. | Pointed Python at the packaged code in the deployment script and added a test. The approved version 1 was not changed. |
+| Access to Claude Opus 5.5 was not in place for the account. | Switched to Amazon Nova 2 Lite after the trial above. |
+| The repository is public, so workflow logs would have shown the AWS account ID. | Moved the values that contain it to GitHub secrets and turned on masking. |
 
 ## 7. Rollback
 Rollback uses the same workflow with an earlier approved version number. Each model artifact contains its own serving code, so both are restored together. Verification checks that the endpoint resolves to that registry version, that predictions carry its version label, and that known cases give the expected results. If verification fails, the workflow restores the previous configuration. This was tested locally against a mocked SageMaker service; the brief does not require a live rollback.

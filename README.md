@@ -43,7 +43,7 @@ Requires Python 3.11.
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-pytest -q                        # 105 tests
+pytest -q                        # 107 tests
 python scripts/gate_demo.py      # one candidate passes the gate, one is rejected
 python scripts/local_demo.py     # five request scenarios, Bedrock simulated
 ```

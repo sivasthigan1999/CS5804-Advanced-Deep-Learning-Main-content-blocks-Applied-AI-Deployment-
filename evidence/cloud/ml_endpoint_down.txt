@@ -1,0 +1,33 @@
+Captured 2026-12-31T17:35:26Z: SageMaker endpoint still being created, foundation model working
+$ python scripts/invoke.py --case normal
+signed request -> 200
+{
+  "request_id": "3f4deb3e-3129-4197-a143-05be1df77d7f",
+  "priority": "manual_review",
+  "priority_source": "model_unavailable",
+  "red_flags": [],
+  "model": null,
+  "model_error": "ValidationError",
+  "note": {
+    "priority": "manual_review",
+    "summary": "The patient reports fever, nausea grade 3, pain score 6, fatigue grade 2, breathlessness grade 1, 5 episodes of diarrhoea in the last 24 hours, and oral intake at 30%. The patient also reports being unable to keep down more than sips of water.",
+    "symptoms": [
+      "fever",
+      "nausea",
+      "pain",
+      "fatigue",
+      "breathlessness",
+      "diarrhoea",
+      "reduced_intake"
+    ],
+    "questions_for_call": [
+      "Can you describe the location and type of your pain?",
+      "How long has the fever been present?",
+      "Are you able to keep down any food at all?"
+    ]
+  },
+  "note_source": "foundation_model",
+  "note_fallback_reason": null,
+  "identifiers_removed": 5,
+  "requires_nurse_confirmation": true
+}

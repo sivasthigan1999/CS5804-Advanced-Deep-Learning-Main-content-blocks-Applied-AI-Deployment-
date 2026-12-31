@@ -16,12 +16,14 @@ from registry import live_version, resolve_approved
 
 def endpoint_exists(client, endpoint):
     try:
-        client.describe_endpoint(EndpointName=endpoint)
-        return True
+        status = client.describe_endpoint(EndpointName=endpoint)["EndpointStatus"]
     except ClientError as error:
         if "Could not find" in error.response["Error"]["Message"]:
             return False
         raise
+    if status == "Failed":  # AWS cannot update it, and CI has no permission to delete it
+        raise SystemExit(f"endpoint {endpoint} is Failed: delete it, then deploy again")
+    return True
 
 
 def wait_for(client, endpoint, expected_config):
@@ -38,9 +40,15 @@ def deploy(client, package, endpoint, role, memory_mb=2048, suffix=None):
     version = package["ModelPackageVersion"]
     name = f"{endpoint}-v{version}-{suffix or int(time.time())}"
     tags = [{"Key": "project", "Value": "cs5804-triage"}]
+    registered = package["InferenceSpecification"]["Containers"][0].get("Environment", {})
     client.create_model(
         ModelName=name,
-        PrimaryContainer={"ModelPackageName": package["ModelPackageArn"]},
+        PrimaryContainer={
+            "ModelPackageName": package["ModelPackageArn"],
+            # Serverless containers do not run as root, so the serving code is installed where
+            # the running Python process cannot find it. Point Python at the packaged copy.
+            "Environment": {**registered, "PYTHONPATH": "/opt/ml/model/code"},
+        },
         ExecutionRoleArn=role,
         Tags=tags,
     )
