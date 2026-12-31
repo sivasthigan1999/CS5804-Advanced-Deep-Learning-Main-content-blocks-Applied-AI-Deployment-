@@ -107,6 +107,10 @@ Resources:
                   - sagemaker:DescribeModelPackageGroup
                   - sagemaker:ListModelPackages
                 Resource: !Sub "arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:*"
+              # The register step calls this even though the group already exists.
+              - Effect: Allow
+                Action: sagemaker:CreateModelPackageGroup
+                Resource: !Sub "arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:model-package-group/oncology-triage"
               - Effect: Allow
                 Action: iam:PassRole
                 Resource: !Sub "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cs5804-triage-sagemaker"
