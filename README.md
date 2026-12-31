@@ -143,4 +143,6 @@ configuration that was live before.
 - No code was copied from the workshop repository. The pipeline follows the standard AWS pattern of
   evaluate, condition and register, using the public SageMaker SDK.
 - The code and documents were produced with Claude Code, an AI coding assistant.
-- **Author's own contributions:** _to be completed by the author before submission._
+- **Author's own contributions:** I approved model version 1 for release after reviewing its
+  evaluation results, chose to switch the foundation model to Amazon Nova 2 Lite, and authorised the
+  AWS deployment. Claude Code produced the code and documents.
