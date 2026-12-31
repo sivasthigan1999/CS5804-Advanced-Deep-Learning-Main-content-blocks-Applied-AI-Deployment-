@@ -147,4 +147,4 @@ configuration that was live before.
 - The code, documents and demo video were produced with Claude Code, an AI coding assistant.
 - **Author's own contributions:** I approved model version 1 for release after reviewing its
   evaluation results, chose to switch the foundation model to Amazon Nova 2 Lite, and authorised the
-  AWS deployment. Claude Code produced the code and documents.
+  AWS deployment.
